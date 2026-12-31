@@ -18,22 +18,29 @@ h2{font:normal 29px Georgia;margin:2px 0 8px}
 .tabs{background:#102b2c;border-radius:24px;padding:4px;margin:22px 0}
 .tabs button{flex:1;color:#bcd1cb;padding:9px 4px}
 .tabs [aria-pressed=true]{background:#335353;color:#fff5e3}
-#transport{gap:12px;justify-content:center;font-variant-numeric:tabular-nums}
-#preview{border:1px solid #edc28f;color:#edc28f;width:40px;height:40px;padding:0}
-#times{font-size:18px}
-#length,.labels{color:#b3c9c4;font-size:13px}
-#rail{position:relative;margin:20px 14px 0;height:62px;background:#102d2e;border-radius:8px;touch-action:none;user-select:none;cursor:pointer}
-#rail:before,#window:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 6px) center/100% 18px no-repeat,repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 30px) center/100% 36px no-repeat}
-#rail:before{color:#557776}
-#window{position:absolute;top:0;bottom:0;color:#edc28f;background:#594e3b;box-shadow:inset 0 2px,inset 0 -2px;cursor:grab}
-#window:before{background-position:left center;background-origin:border-box}
-#window button{position:absolute;top:0;height:100%;width:17px;padding:0;background:#edc28f;cursor:ew-resize}
-#window button:after{content:"";position:absolute;inset:18px 7px;background:#59432e;border-radius:4px}
-#window button:before{content:"";position:absolute;inset:-8px -4px}
-#left{right:100%;border-radius:9px 0 0 9px}
-#right{left:100%;border-radius:0 9px 9px 0}
-#cursor{position:absolute;top:-5px;bottom:-5px;width:2px;background:white;pointer-events:none}
-.labels{justify-content:space-between;margin:10px 10px 22px;font-variant-numeric:tabular-nums}
+
+#transport{justify-content:space-between;font-variant-numeric:tabular-nums}
+#times{font-size:17px}
+#length{font-size:14px;border-radius:20px;background:#ffffff17;padding:5px 12px}
+#rail{position:relative;margin:16px 0 4px;height:86px;background:#10292b;border-radius:16px;touch-action:none;user-select:none;cursor:grab}
+#rail:active{cursor:grabbing}
+#tape{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+#ticks{position:absolute;top:12px;bottom:12px;color:#dae5df;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 6px) center/100% 22px no-repeat,repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 30px) center/100% 42px no-repeat}
+#window{position:absolute;top:0;bottom:0;background:linear-gradient(105deg,#ffc46740,#ff729944);box-shadow:0 0 0 4000px #0d262ab0;pointer-events:none}
+#window:before,#window:after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,#ffcd78,#ff819d)}
+#window:before{top:0}#window:after{bottom:0}
+#rail{overflow:hidden}
+#window button{position:absolute;top:0;height:100%;width:23px;padding:0;cursor:ew-resize;pointer-events:auto;touch-action:none}
+#window button:after{content:"";position:absolute;inset:28px 10px;background:#432c30;border-radius:4px}
+#window button:before{content:"";position:absolute;inset:0 -11px}
+#left{right:100%;border-radius:13px 0 0 13px;background:#ffcd78}
+#right{left:100%;border-radius:0 13px 13px 0;background:#ff819d}
+#cursor{position:absolute;top:5px;bottom:5px;width:3px;border-radius:3px;background:white;pointer-events:none}
+#overview{height:40px;position:relative;touch-action:none;cursor:pointer}
+#overview:before,#position{position:absolute;top:18px;left:0;height:4px;border-radius:12px}
+#overview:before{content:"";width:100%;background:#ffffff26}
+#position{background:linear-gradient(90deg,#ffcd78,#ff819d);min-width:3px}
+#guide{font-size:13px;color:#bdd1cc;margin:0 0 21px}
 #copy,#send{background:#edc28f;color:#142e30;height:46px}
 #copy{flex:1}
 #send{background:#335353;color:#fff5e3;width:46px;padding:0}
@@ -54,9 +61,10 @@ h2{font:normal 29px Georgia;margin:2px 0 8px}
 <h2 id="heading">Поделиться</h2><div id="caption"></div>
 <div class="row tabs"><button id="whole">Вся запись</button><button id="part">Фрагмент</button></div>
 <section id="editor">
-<div class="row" id="transport"><button id="preview" aria-label="Прослушать">▶</button><span id="times"></span><span id="length"></span></div>
-<div id="rail"><div id="window"><button id="left" role="slider" aria-label="Начало"></button><button id="right" role="slider" aria-label="Конец"></button></div><div id="cursor" hidden></div></div>
-<div class="row labels"><span>0:00</span><span id="duration"></span></div>
+<div class="row" id="transport"><span id="times"></span><span id="length"></span></div>
+<div id="rail"><div id="tape"><div id="ticks"></div></div><div id="window"><button id="left" role="slider" aria-label="Начало"></button><button id="right" role="slider" aria-label="Конец"></button></div><div id="cursor" hidden></div></div>
+<div id="overview" aria-label="Позиция в записи"><div id="position"></div></div>
+<div id="guide">Двигайте ленту или края рамки</div>
 </section>
 <div class="row"><button id="copy">Скопировать ссылку</button><button id="send" aria-label="Отправить"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v12h18V10h-2"/></svg></button></div>
 <div id="hint" role="status"></div><input hidden id="fallback" readonly aria-label="Ссылка">
@@ -151,15 +159,17 @@ a.addEventListener('play',()=>{
 a.addEventListener('pause',()=>clearInterval(timer))
 a.onseeked=()=>{if(segment&&(a.currentTime<segment.lo-0.05||a.currentTime>=segment.hi))stopClip()}
 q('#full').onclick=()=>{segment=null;q('#notice').hidden=true;a.currentTime=0;listen()}
+let keyTimer,view,playID=0
 const rail=q('#rail'),box=q('#window'),cursor=q('#cursor')
 const round=x=>Math.round(x*10)/10
 const clock=(x,precise=false)=>Math.floor(x/60)+':'+String(Math.floor(x)%60).padStart(2,'0')+(precise?','+Math.floor(x*10+0.0001)%10:'')
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x))
 function stopSample(){
+ playID++
  sample.pause()
  cancelAnimationFrame(frame)
  cursor.hidden=true
- q('#preview').textContent='▶'
+ clearTimeout(keyTimer)
 }
 function render(){
  const d=Math.floor(a.duration*10)/10
@@ -176,11 +186,20 @@ function render(){
  q('#send').disabled=q('#copy').disabled=partial&&!draft
  if(!draft)return
  const {lo,hi}=draft
- box.style.left=lo/d*100+'%'
- box.style.width=(hi-lo)/d*100+'%'
+ const span=hi-lo
+ const resizing=drag&&['left','right'].includes(drag.mode)
+ const scale=resizing?drag.scale:0.54/span
+ const origin=resizing?drag.origin:lo-.23/scale
+ view={origin,scale}
+ box.style.left=(lo-origin)*scale*100+'%'
+ box.style.width=span*scale*100+'%'
+ q('#ticks').style.left=-origin*scale*100+'%'
+ q('#ticks').style.width=d*scale*100+'%'
+ q('#position').style.left=lo/d*100+'%'
+ q('#position').style.width=span/d*100+'%'
  q('#times').textContent=clock(lo,true)+' – '+clock(hi,true)
  q('#length').textContent=round(hi-lo).toLocaleString('ru')+' с'
- q('#duration').textContent=clock(d)
+ 
  for(const [id,min,max,value] of [['left',0,round(hi-.1),lo],['right',round(lo+.1),d,hi]]){
    const el=q('#'+id)
    for(const [key,v] of Object.entries({min,max,now:value,text:clock(value,true)}))el.setAttribute('aria-value'+key,v)
@@ -212,41 +231,63 @@ function adjust(mode,x,base){
  }
  render()
 }
-rail.onpointerdown=e=>{
- if(drag||e.button!==0)return
- stopSample()
- rail.setPointerCapture(e.pointerId)
- const r=rail.getBoundingClientRect(),mode=e.target.id
- if(mode==='rail')adjust('move',(e.clientX-r.left)/r.width*draft.d-(draft.hi-draft.lo)/2,{...draft})
- drag={id:e.pointerId,mode,x:e.clientX,w:r.width,base:{...draft}}
+for(const surface of [rail,q('#overview')]){
+ surface.onpointerdown=e=>{
+   if(drag||e.button!==0)return
+   const playing=!sample.paused
+   stopSample()
+   surface.setPointerCapture(e.pointerId)
+   const r=surface.getBoundingClientRect()
+   const mode=surface!==rail?'overview':e.target.closest('button')?.id||'move'
+   drag={id:e.pointerId,mode,x:e.clientX,w:r.width,left:r.left,base:{...draft},playing,...view}
+   if(mode==='overview')surface.onpointermove(e)
+ }
+ surface.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   const {mode,base,x,w,left,scale,origin}=drag
+   if(!drag.moved&&Math.abs(e.clientX-x)<2&&mode!=='overview')return
+   drag.moved=true
+   const delta=(e.clientX-x)/w/scale
+   if(mode==='overview')adjust(mode,(e.clientX-left)/w*base.d-(base.hi-base.lo)/2,base)
+   else if(mode==='move')adjust(mode,base.lo-delta,base)
+   else{
+     const margin=24/w
+     const target=mode==='left'?base.lo+delta:base.hi+delta
+     adjust(mode,clamp(target,origin+margin/scale,origin+(1-margin)/scale),base)
+   }
+ }
+ surface.onpointerup=e=>{
+   if(drag?.id!==e.pointerId)return
+   const play=drag.moved||!drag.playing
+   drag=null
+   render()
+   if(play)preview()
+ }
+ surface.onpointercancel=()=>{drag=null;render()}
 }
-
-rail.onpointermove=e=>{
- if(!drag||drag.id!==e.pointerId)return
- const {mode,base,x,w}=drag
- adjust(mode,(mode==='right'?base.hi:base.lo)+(e.clientX-x)/w*base.d,base)
-}
-rail.onlostpointercapture=()=>drag=null
 box.onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
  stopSample()
  adjust(e.target.id,(e.target.id==='right'?draft.hi:draft.lo)+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?1:.1),{...draft})
+ keyTimer=setTimeout(preview,220)
 }
 function tick(){
  if(sample.paused||sample.currentTime>=draft.hi){stopSample();return}
  cursor.hidden=false
- cursor.style.left=sample.currentTime/draft.d*100+'%'
+ cursor.style.left=(sample.currentTime-view.origin)*view.scale*100+'%'
  frame=requestAnimationFrame(tick)
 }
-q('#preview').onclick=async()=>{
- if(!sample.paused)return stopSample()
+async function preview(){
+ if(!modal.open||!partial||!draft)return
+ stopSample()
+ const id=playID
  if(sample.src!==a.src)sample.src=a.src
  sample.currentTime=draft.lo
- try{await sample.play();q('#preview').textContent='Ⅱ';tick()}catch(e){if(e.name!=='AbortError')q('#hint').textContent='Не удалось воспроизвести отрывок'}
+ try{await sample.play();if(id===playID)tick()}catch(e){if(e.name!=='AbortError')q('#hint').textContent='Не удалось воспроизвести отрывок'}
 }
 sample.onended=stopSample
-sample.ontimeupdate=()=>{if(draft&&sample.currentTime>=draft.hi)stopSample()}
+sample.ontimeupdate=()=>{if(!sample.seeking&&draft&&sample.currentTime>=draft.hi)stopSample()}
 function shareURL(){
  const params=new URLSearchParams({track:allTracks.indexOf(tracks[i])+1})
  if(!author.value)params.set('all','1')
